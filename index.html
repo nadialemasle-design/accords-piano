@@ -110,6 +110,7 @@ header h1{font-weight:900;font-size:21px;flex:1;letter-spacing:-.01em}
 .lesson table,.method table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
 .lesson td,.method td{padding:6px 4px;border-bottom:2px solid var(--line)}
 .lesson td:first-child,.method td:first-child{font-weight:800}
+.lesson small{color:var(--muted);font-weight:700}
 
 .kb-wrap{background:#2b2840;border-radius:18px;padding:9px 6px 6px;margin-bottom:14px;border-bottom:6px solid #1a1830}
 .kb{position:relative;height:160px;display:flex;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -573,11 +574,11 @@ const T={
   aug:{label:'augmenté',long:'Augmenté',iv:[0,4,8],st:[0,2,4],tip:'Deux tierces majeures empilées (4 + 4). Accord symétrique.'},
   sus2:{label:'sus2',long:'Sus2',iv:[0,2,7],st:[0,1,4],tip:'La tierce est remplacée par la seconde.'},
   sus4:{label:'sus4',long:'Sus4',iv:[0,5,7],st:[0,3,4],tip:'La tierce est remplacée par la quarte.'},
-  dom7:{label:'7',long:'7 (dominante)',iv:[0,4,7,10],st:[0,2,4,6],tip:'Accord majeur + septième mineure.'},
-  maj7:{label:'maj7',long:'maj7',iv:[0,4,7,11],st:[0,2,4,6],tip:'Accord majeur + septième majeure (un demi-ton sous l’octave).'},
-  m7:{label:'m7',long:'m7',iv:[0,3,7,10],st:[0,2,4,6],tip:'Accord mineur + septième mineure.'},
-  m7b5:{label:'m7♭5',long:'m7♭5 (demi-diminué)',iv:[0,3,6,10],st:[0,2,4,6],tip:'Accord diminué + septième mineure.'},
-  dim7:{label:'dim7',long:'dim7',iv:[0,3,6,9],st:[0,2,4,6],tip:'Trois tierces mineures empilées. Accord symétrique.'},
+  dom7:{label:'7',long:'7 (dominante)',iv:[0,4,7,10],st:[0,2,4,6],tip:'Accord majeur + 7e mineure, à 10 demi-tons de la fondamentale (2 demi-tons sous l’octave). Son tendu : il « appelle » l’accord situé une quinte plus bas (Do7 → Fa).'},
+  maj7:{label:'maj7',long:'maj7',iv:[0,4,7,11],st:[0,2,4,6],tip:'Accord majeur + 7e majeure, à 11 demi-tons (juste 1 demi-ton sous l’octave). Son doux et rêveur, très utilisé en jazz et bossa.'},
+  m7:{label:'m7',long:'m7',iv:[0,3,7,10],st:[0,2,4,6],tip:'Accord mineur + 7e mineure, à 10 demi-tons (2 demi-tons sous l’octave). Son doux et mélancolique.'},
+  m7b5:{label:'m7♭5',long:'m7♭5 (demi-diminué)',iv:[0,3,6,10],st:[0,2,4,6],tip:'Accord diminué (3 + 3) + 7e mineure, à 10 demi-tons. Son sombre et instable.'},
+  dim7:{label:'dim7',long:'dim7',iv:[0,3,6,9],st:[0,2,4,6],tip:'Accord diminué + 7e diminuée, à 9 demi-tons (3 demi-tons sous l’octave) : 4 notes toutes espacées de 3 demi-tons. Son très tendu, « suspense ».'},
   dom9:{label:'9',long:'9',iv:[0,4,7,10,14],st:[0,2,4,6,1],tip:'Accord de 7 + neuvième majeure.'},
   maj9:{label:'maj9',long:'maj9',iv:[0,4,7,11,14],st:[0,2,4,6,1],tip:'Accord maj7 + neuvième majeure.'},
   m9:{label:'m9',long:'m9',iv:[0,3,7,10,14],st:[0,2,4,6,1],tip:'Accord m7 + neuvième majeure.'},
@@ -611,10 +612,24 @@ const LESSONS={
 <table><tr><td>Diminué</td><td>3 + 3 → quinte diminuée (6)</td></tr><tr><td>Augmenté</td><td>4 + 4 → quinte augmentée (8)</td></tr><tr><td>Sus2</td><td>seconde (2) + quinte juste (7), pas de tierce</td></tr><tr><td>Sus4</td><td>quarte (5) + quinte juste (7), pas de tierce</td></tr></table>
 <p>Les accords sus ne sont ni majeurs ni mineurs : ils sonnent « en suspens », comme s’ils attendaient de se résoudre.</p>
 <p class="rep">Attention : l’accord augmenté est symétrique. Do aug, Mi aug et Sol♯ aug utilisent les mêmes touches.</p>`,
-'3':`<p>Un accord de septième = une <b>triade + une quatrième note</b>, une tierce plus haut : la <b>septième</b>.</p>
-<p>Septième <b>mineure</b> = 10 demi-tons (un ton sous l’octave). Septième <b>majeure</b> = 11 demi-tons (un demi-ton sous l’octave).</p>
-<table><tr><td>7</td><td>majeur + 7e mineure</td></tr><tr><td>maj7</td><td>majeur + 7e majeure</td></tr><tr><td>m7</td><td>mineur + 7e mineure</td></tr><tr><td>m7♭5</td><td>diminué + 7e mineure</td></tr><tr><td>dim7</td><td>diminué + 7e diminuée (9)</td></tr></table>
-<p class="rep">Repère : Do7 = Do – Mi – Sol – Si♭ ; Do maj7 = Do – Mi – Sol – Si.</p>`,
+'3':`<p>Un accord de septième, c’est <b>un accord de 3 notes + une 4e note : la septième</b>. Tu connais déjà les 3 premières notes, il suffit d’ajouter la dernière.</p>
+<p><b>Étape 1 – Trouver la lettre de la 7e.</b> On continue « une note sur deux » : Do (Ré) Mi (Fa) Sol (La) <b>Si</b>. La 7e de Do s’écrit donc toujours avec un <b>Si</b> : Si, Si♭ ou Si𝄫.</p>
+<p><b>Étape 2 – Choisir la bonne 7e.</b> Le plus simple : pars de la fondamentale <b>une octave plus haut</b>, puis redescends de quelques demi-tons.</p>
+<table>
+<tr><td>7e majeure</td><td>octave − <b>1</b> demi-ton (11) → Do : <b>Si</b></td></tr>
+<tr><td>7e mineure</td><td>octave − <b>2</b> demi-tons (10) → Do : <b>Si♭</b></td></tr>
+<tr><td>7e diminuée</td><td>octave − <b>3</b> demi-tons (9) → Do : <b>Si𝄫</b> (= La)</td></tr>
+</table>
+<p><b>Étape 3 – Combiner avec la bonne base.</b> Le nom de l’accord dit les deux choses :</p>
+<table>
+<tr><td>Do7</td><td>Do majeur + 7e mineure<br><b>Do – Mi – Sol – Si♭</b><br><small>tendu, « appelle » Fa</small></td></tr>
+<tr><td>Do maj7</td><td>Do majeur + 7e majeure<br><b>Do – Mi – Sol – Si</b><br><small>doux, rêveur (jazz)</small></td></tr>
+<tr><td>Do m7</td><td>Do mineur + 7e mineure<br><b>Do – Mi♭ – Sol – Si♭</b><br><small>doux, mélancolique</small></td></tr>
+<tr><td>Do m7♭5</td><td>Do diminué + 7e mineure<br><b>Do – Mi♭ – Sol♭ – Si♭</b><br><small>sombre, instable</small></td></tr>
+<tr><td>Do dim7</td><td>Do diminué + 7e diminuée<br><b>Do – Mi♭ – Sol♭ – Si𝄫</b><br><small>très tendu, suspense</small></td></tr>
+</table>
+<p class="rep">⚠️ Le piège : « 7 » tout seul = <b>7e mineure</b> (Si♭). Le « maj » de « maj7 » parle de la <b>7e</b>, pas de l’accord : Do maj7 = Si naturel. Et « m » au début parle de la <b>tierce</b> : Do m7 = Mi♭.</p>
+<p class="rep">🎹 Repère clavier : la 7e majeure est <b>collée</b> à l’octave (touche voisine), la 7e mineure en est à <b>une touche d’écart</b>.</p>`,
 '3.2':`<p>Un accord de septième a 4 notes, donc <b>4 positions</b> : on peut mettre chacune à la basse.</p>
 <table><tr><td>Fondamental</td><td>fondamentale à la basse : Do – Mi – Sol – Si♭</td></tr><tr><td>1er renv.</td><td>tierce à la basse : Mi – Sol – Si♭ – Do</td></tr><tr><td>2e renv.</td><td>quinte à la basse : Sol – Si♭ – Do – Mi</td></tr><tr><td>3e renv.</td><td>septième à la basse : Si♭ – Do – Mi – Sol</td></tr></table>
 <p class="rep">Repère : dans un renversement, cherche les <b>deux notes voisines</b> (un écart de seconde, entre la septième et la fondamentale). La note du haut de cette paire est la <b>fondamentale</b>.</p>`,
@@ -756,6 +771,8 @@ function explain(q){
   h+=`<div class="ex-notes">${order.join(' – ')}</div><ul>`;
   h+=ty.iv.map((s,i)=>i===0?`<li><b>${names[0]}</b> : fondamentale</li>`:`<li><b>${names[i]}</b> : ${ROLE[s]} (${s} demi-tons)</li>`).join('');
   h+='</ul>';
+  const i7=ty.iv.findIndex((s,i)=>ty.st[i]===6);
+  if(i7>0){const d=12-ty.iv[i7];h+=`<p class="tip">🎯 Trouver la 7e : prends ${names[0]} une octave plus haut, descends de ${d} demi-ton${d>1?'s':''} → <b>${names[i7]}</b> (7e ${d===1?'majeure':d===2?'mineure':'diminuée'}).</p>`}
   if(ty.tip)h+=`<p class="tip">💡 ${ty.tip}</p>`;
   if(LV().inv){const rn=['la fondamentale','la tierce','la quinte','la septième'];h+=`<p class="tip">Basse : <b>${names[q.inv]}</b> (${rn[q.inv]}) → ${INV[q.inv]}.</p>`}
   return h;
