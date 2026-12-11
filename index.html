@@ -929,7 +929,8 @@ function renderHome(){
       <div class="lrow${mv.ids.length===2?' two':''}">${tiles}</div></div>${link}`;
   }).join('');
   $('#path').insertAdjacentHTML('beforeend',`<div class="link open"><div class="dash"></div><div class="arr">▼</div>Et pour le plaisir</div>
-    <button class="rep-card" id="openSongs"><div class="big">🎵</div><div><div class="t">Répertoire</div><div class="s">Imagine, Let It Be, Stand By Me, le Canon… Joue de vrais morceaux avec tes accords</div></div></button>`);
+    <button class="rep-card" id="openSongs"><div class="big">🎵</div><div><div class="t">Répertoire</div><div class="s">Imagine, Let It Be, Stand By Me, le Canon… Joue de vrais morceaux avec tes accords</div></div></button>
+    <a class="rep-card" href="solfege.html" style="text-decoration:none"><div class="big">🎼</div><div><div class="t">Solfège : fiches d’entraînement</div><div class="s">Valeurs de notes, silences, mesures binaires et ternaires, rythmes avec des mots (« ba-na-ne »)</div></div></a>`);
   $('#openSongs').onclick=()=>{ac();openSongs()};
   document.querySelectorAll('#path .lvl').forEach(b=>b.onclick=()=>{ac();b.dataset.id==='memo'?openMemo():openLevel(b.dataset.id)});
 }
