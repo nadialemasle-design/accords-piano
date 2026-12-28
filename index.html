@@ -99,6 +99,7 @@ header h1{font-weight:900;font-size:21px;flex:1;letter-spacing:-.01em}
 .prompt{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;text-align:center}
 .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:900}
 .question{font-size:30px;font-weight:900;margin-top:4px;line-height:1.15}
+.rstaff{display:block;width:100%;max-width:340px;height:auto;margin:4px auto 0;color:var(--ink)}
 .question.sm{font-size:19px}
 .question small{display:block;font-size:15px;font-weight:800;color:var(--pri);margin-top:4px}
 .hint{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:6px}
@@ -495,6 +496,7 @@ header h1{font-size:22px}.question{font-size:28px}.question.sm{font-size:19px}.m
       <button data-m="lesson" id="tabLesson">Leçon</button>
       <button data-m="build">Construire</button>
       <button data-m="recog">Reconnaître</button>
+      <button data-m="read">Lire</button>
       <button data-m="ear">Écouter</button>
     </div>
     <div class="sess" id="psess"><div class="measures"></div><div class="combo"></div></div>
@@ -553,6 +555,39 @@ header h1{font-size:22px}.question{font-size:28px}.question.sm{font-size:19px}.m
 </div></div>
 
 <script>
+/* ---------- Lecture en clé de sol ---------- */
+const GLY={"clef": {"d": "M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z", "b": [50, -398, 661, 1334]}, "sharp": {"d": "M97 46V189L50 177V277L97 290V486H128V298L195 314V509H226V322L275 333V234L226 220V77L275 89V-14L226 -26V-214H195V-34L128 -52V-247H97V-59L50 -71V32ZM195 70V214L128 197V54Z", "b": [50, -247, 275, 509]}, "flat": {"d": "M50 615H81V225Q118 262 165 262Q197 262 223 240Q249 219 249 178Q249 146 230 119Q211 92 179 65L110 6Q91 -10 76 -26Q61 -41 50 -55ZM81 12Q107 40 125 64Q143 87 153 105Q164 124 170 140Q175 156 175 170Q175 198 162 210Q149 223 134 223Q118 223 102 212Q87 200 81 180Z", "b": [50, -55, 249, 615]}, "nat": {"d": "M226 316V-221H195V-9L50 -46V486H83V279ZM197 84V212L81 183V56Z", "b": [50, -221, 226, 486]}, "dflat": {"d": "M218 107Q210 95 192 78Q175 61 147 39Q92 -4 50 -55V615H79V225Q125 262 163 262Q195 262 218 242V615H249V225Q286 262 333 262Q365 262 391 240Q417 219 417 178Q417 146 398 119Q379 92 347 65L278 6Q239 -28 218 -55ZM249 12Q289 54 316 96Q343 137 343 170Q343 198 330 210Q317 223 302 223Q286 223 270 212Q255 200 249 180ZM79 12 120 59Q149 92 161 117Q173 142 173 170Q173 221 132 221Q116 221 100 210Q85 198 79 180Z", "b": [50, -55, 417, 615]}, "dsharp": {"d": "M224 0V45Q224 64 212 75Q199 86 181 86Q162 86 149 75Q136 64 136 47V0H50V86H105Q119 86 128 100Q136 114 136 131Q136 147 126 162Q117 176 111 176H50V262H136V209Q136 195 149 186Q162 176 181 176Q196 176 210 185Q224 194 224 207V262H310V176H259Q246 176 235 160Q224 145 224 131Q224 114 234 100Q243 86 259 86H310V0Z", "b": [50, 0, 310, 262]}};
+function staffSVG(q){
+  const ty=T[q.type], r=ROOTS[q.root], rp=rootPc(r), SP=12, Y0=110, X=150;
+  const yP=p=>Y0-p*SP/2;
+  // chaque note : lettre, altération, position
+  const tones=q.notes.map(n=>{
+    const i=ty.iv.findIndex(iv=>(rp+iv)%12===((n%12)+12)%12);
+    const L=(r[0]+ty.st[i])%7; let a=((rp+ty.iv[i])%12)-LETTER_PC[L]; a=((a+18)%12)-6;
+    const oct=Math.round((n-a-LETTER_PC[L])/12); return {p:oct*7+L-2,a,n};
+  }).sort((u,v)=>u.p-v.p);
+  let o='';
+  for(let k=0;k<5;k++)o+=`<line x1="4" x2="226" y1="${Y0-k*SP}" y2="${Y0-k*SP}" style="stroke:var(--ink)" stroke-width="1.3"/>`;
+  const kc=SP/246.6;
+  o+=`<path transform="translate(${10-50*kc} ${yP(2)}) scale(${kc} ${-kc}) translate(0 -251)" style="fill:var(--ink)" d="${GLY.clef.d}"/>`;
+  // têtes (décalées si seconde)
+  let prev=null; tones.forEach(t=>{t.dx=(prev&&t.p-prev.p===1&&!prev.dx)?17:0; prev=t;});
+  tones.forEach(t=>{
+    const x=X+t.dx, y=yP(t.p);
+    if(t.p<=-2)for(let q2=-2;q2>=t.p;q2-=2)o+=`<line x1="${x-12}" x2="${x+12}" y1="${yP(q2)}" y2="${yP(q2)}" style="stroke:var(--ink)" stroke-width="1.3"/>`;
+    if(t.p>=10)for(let q2=10;q2<=t.p;q2+=2)o+=`<line x1="${x-12}" x2="${x+12}" y1="${yP(q2)}" y2="${yP(q2)}" style="stroke:var(--ink)" stroke-width="1.3"/>`;
+    o+=`<ellipse cx="${x}" cy="${y}" rx="8.6" ry="6" style="fill:var(--ink)"/><ellipse cx="${x}" cy="${y}" rx="3.6" ry="4.2" transform="rotate(-50 ${x} ${y})" style="fill:var(--card)"/>`;
+  });
+  // altérations en colonnes
+  const cols=[]; const k=SP/250;
+  tones.slice().reverse().forEach(t=>{
+    if(!t.a)return; let c=0; while((cols[c]||[]).some(p=>Math.abs(p-t.p)<6))c++; (cols[c]=cols[c]||[]).push(t.p);
+    const g={'1':'sharp','-1':'flat','2':'dsharp','-2':'dflat'}[t.a], cy={'sharp':131,'flat':110,'dsharp':131,'dflat':110}[g];
+    const w=(GLY[g].b[2]-50)*k, x=X-14-w-c*14;
+    o+=`<path transform="translate(${x-50*k} ${yP(t.p)}) scale(${k} ${-k}) translate(0 ${-cy})" style="fill:var(--ink)" d="${GLY[g].d}"/>`;
+  });
+  return `<svg class="rstaff" viewBox="0 0 230 160" role="img" aria-label="Accord écrit sur une portée en clé de sol">${o}</svg>`;
+}
 /* ---------- Théorie ---------- */
 const LETTERS=['Do','Ré','Mi','Fa','Sol','La','Si'];
 const LETTER_PC=[0,2,4,5,7,9,11];
@@ -599,7 +634,7 @@ const LEVELS=[
   {id:'4',badge:'4',title:'Niveau 4',sub:'9e, 11e, 13e et altérations',types:['dom9','maj9','m9','dom7b9','dom7s9','aug7','m11','dom13'],inv:false},
   {id:'mix',badge:'∞',title:'Tout mélanger',sub:'Révision de tous les types d’accords',types:ALL,inv:false,mix:true}
 ];
-const MODES={build:'Construire',recog:'Reconnaître',ear:'Écouter'};
+const MODES={build:'Construire',recog:'Reconnaître',read:'Lire',ear:'Écouter'};
 const LESSONS={
 '1.1':`<p>Un accord de 3 notes (une <b>triade</b>) se construit en empilant <b>deux tierces</b> au-dessus de la <b>fondamentale</b>. Pour mesurer, on compte les <b>demi-tons</b> : chaque touche voisine, noires comprises.</p>
 <table><tr><td>Majeur</td><td>tierce majeure (4) + tierce mineure (3)</td></tr><tr><td>Mineur</td><td>tierce mineure (3) + tierce majeure (4)</td></tr></table>
@@ -994,6 +1029,10 @@ function newRound(){
     $('#question').innerHTML=''; $('#hint').textContent='Observe les touches marquées.';
     q.notes.forEach(n=>mark(n,'sel'));
     renderOptions(recogOptions()); playNotes(q.notes,false);
+  }else if(S.mode==='read'){
+    $('#kicker').textContent='🎼 Lis l’accord en clé de sol';
+    $('#question').innerHTML=staffSVG(q); $('#hint').textContent='Lignes : Mi Sol Si Ré Fa · Interlignes : Fa La Do Mi (de bas en haut).';
+    renderOptions(recogOptions());
   }else{
     $('#kicker').textContent='👂 Écoute et identifie';
     $('#question').innerHTML=''; $('#hint').textContent=lv.inv?'Quelle est la position de l’accord ?':'Quelle est la nature de l’accord ?';
